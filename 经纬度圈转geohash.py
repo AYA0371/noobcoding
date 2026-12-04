@@ -1,18 +1,8 @@
-# -*- coding: utf-8 -*-
-"""
-Spyder Editor
-
-This is a temporary script file.
-"""
 import csv
 import geohash
 from shapely.geometry import Polygon, box
 
 def parse_jwd(jwd_str):
-    """
-    解析jwd字段，返回经纬度点列表
-    格式： "lon,lat;lon,lat;..."
-    """
     points = []
     for part in jwd_str.split(';'):
         if not part.strip():
@@ -24,9 +14,6 @@ def parse_jwd(jwd_str):
     return points
 
 def get_geohash6_set(polygon, step=0.001):
-    """
-    通过采样多边形边界框内的点，获取所有可能出现的geohash6字符串
-    """
     minx, miny, maxx, maxy = polygon.bounds
     geohash_set = set()
     lon = minx
@@ -41,9 +28,6 @@ def get_geohash6_set(polygon, step=0.001):
     return geohash_set
 
 def geohash_to_box(gh):
-    """
-    将geohash6转换为shapely矩形
-    """
     lat_center, lon_center, lat_err, lon_err = geohash.decode_exactly(gh)
     min_lat = lat_center - lat_err
     max_lat = lat_center + lat_err
@@ -82,4 +66,4 @@ def main(input_file, output_file):
     print(f"处理完成，共输出 {len(results)} 条记录到 {output_file}")
 
 if __name__ == '__main__':
-    main('C:/Users/Administrator/Desktop/data1.csv', 'C:/Users/Administrator/Desktop/output1.csv')
+    main('输入文件路径/文件名.csv', '输出文件路径/文件名.csv')

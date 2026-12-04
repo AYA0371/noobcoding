@@ -1,0 +1,9 @@
+1.将OpenCC-master.zip在jupyter上传（upload）
+2.运行如下代码解压
+import zipfile
+import os
+zip_path = 'opencc-master.zip'
+if os.path.exists(zip_path):
+    with zipfile.ZipFile(zip_path,'r') as zip_ref:
+        zip_ref.extractall(".")
+    print("解压完成")
